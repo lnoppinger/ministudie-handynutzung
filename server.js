@@ -24,6 +24,7 @@ const table = {
   selbst_durchschnitt: "INT",
   selbst_app: "TEXT",
   alter: "INT",
+  geschlecht: "CHAR(1)",
   durchschnitt: "INT",
   durchschnitt_min: "INT",
   montag: "INT",
