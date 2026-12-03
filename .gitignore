@@ -1,0 +1,8 @@
+.env
+.devcontainer/db/*
+package-lock.json
+
+*.txt
+*.docx
+*.pptx
+*.xlsx

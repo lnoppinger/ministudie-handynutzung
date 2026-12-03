@@ -1,0 +1,17 @@
+{
+  "name": "studie",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node ./server.js"
+  },
+  "author": "lnoppinger",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "morgan": "^1.10.0",
+    "pg-promise": "^12.2.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,9 @@
+{
+	"name": "studie",
+	"dockerComposeFile": [
+		"./docker-compose.yml"
+	],
+	"service": "studie",
+	"workspaceFolder": "/workspace",
+	"overrideCommand": true
+}

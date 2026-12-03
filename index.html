@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+       
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f4f6fb;
+        color: #253047;
+        margin: 0;
+        padding: 40px 20px;
+        line-height: 1.6;
+        font-size: 16px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    input {
+        margin-left: 40px;
+        width: calc(100% - 80px);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        font: inherit;
+        border: 1px solid #d5dce8;
+        background: #fff;
+        color: #253047;
+        border-radius: 8px;
+        padding: 9px 12px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="number"] {
+        width: 85px;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+        border-color: #6478e8;
+        box-shadow: 0 0 0 3px rgba(100, 120, 232, 0.15);
+    }
+
+    section {
+        display: none;
+        position: relative;
+        background: #fff;
+        max-width: 650px;
+        min-height: 300px;
+        margin: 30px auto;
+        padding: 32px 32px 85px;
+        border: 1px solid #e8ebf2;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(35, 48, 71, 0.07);
+        page-break-inside: avoid;
+    }
+
+    section p {
+        margin: 0;
+    }
+
+    table input {
+        margin: 0;
+    }
+    /* Tabellen */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+    }
+
+    td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    td:first-child {
+        font-weight: 500;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* Radio-Buttons */
+    input[type="radio"] {
+        accent-color: #6478e8;
+        width: 16px;
+        height: 16px;
+        vertical-align: middle;
+        margin-right: 6px;
+        cursor: pointer;
+    }
+
+    /* Navigation */
+    button {
+        position: absolute;
+        bottom: 20px;
+        right: 24px;
+        border: none;
+        border-radius: 9px;
+        background: #5268d9;
+        color: white;
+        padding: 11px 20px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 3px 8px rgba(82, 104, 217, 0.18);
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+        background: #3f54c2;
+        transform: translateY(-1px);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    button.back {
+        right: unset;
+        left: 24px;
+        background: #edf0f7;
+        color: #39445b;
+        box-shadow: none;
+    }
+
+    button.back:hover {
+        background: #dfe4ef;
+    }
+
+    /* Neu beginnen */
+    button#reset {
+        background: #19866b;
+    }
+
+    button#reset:hover {
+        background: #126c55;
+    }
+
+    /* Smartphones */
+    @media (max-width: 600px) {
+        body {
+            padding: 20px 12px;
+            font-size: 15px;
+        }
+
+        section {
+            margin: 20px auto;
+            margin-bottom: 100px;
+            padding: 24px 18px 80px;
+            border-radius: 14px;
+        }
+
+        button {
+            right: 16px;
+            bottom: 16px;
+            padding: 10px 14px;
+        }
+
+        input[type=text] {
+            margin: 0;
+            width: 100%;
+        }
+
+        button.back {
+            left: 16px;
+        }
+
+        td {
+            padding: 7px 5px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+        }
+    }
+
+    
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid #e8ebf2;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    font-size: 14px;
+    box-shadow: 0 -3px 12px rgba(35, 48, 71, 0.04);
+    z-index: 100;
+}
+
+footer a {
+    color: #5268d9;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: #3f54c2;
+    text-decoration: underline;
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+    footer {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+
+
+    </style>
+
+    <title>Studie zu Handynutzung</title>
+</head>
+<body>
+
+    <div style="display: none">
+        <input type="text" name="gruppe">
+        <input type="text" name="id">
+    </div>
+
+    <footer>
+        <a href="/dsgvo"> Impressum & Datenschutzerklärung</a>
+        <a href="/erziehungsberechtigte"> Für Erziehungsberechtigte</a>
+        <a href="/anleitung"> Wo muss ich suchen? </a>
+    </footer>
+
+    <h1>Studie zur Handynutzung</h1>
+
+    <section>
+        <p>
+            Wie alt bist du? <br>
+            <input type="number" name="alter" min="0" step="1"> Jahre <br>
+            <br>
+            Was ist dein Geschlecht? <br>
+            <input type="radio" name="geschlecht" value="M"> Männlich <br>
+            <input type="radio" name="geschlecht" value="W"> Weiblich <br>
+            <input type="radio" name="geschlecht" value="D"> Divers <br>
+            <br>
+            Hast du ein eigenes Handy? <br>
+            <input type="radio" name="handy" value="J"> Ja <br>
+            <input type="radio" name="handy" value="N"> Nein <br>
+            <br>
+        </p>
+        <button class="skip">weiter -></button>
+    </section>
+
+    <section>
+        <p>
+            Wie hoch schätzt du deine durchschnittliche tägliche Bildschirmzeit am Handy ein? <br>
+            <input type="number" name="selbst_durchschnitt" min="0" step="1" max="23"> Stunden <br>
+            <br>
+            Was schätzt du, ist deine meist genutzte App am Handy? <br>
+            <input type="text" name="selbst_app"> <br>
+        </p>
+        <button class="back"> <- zurück</button>
+        <button> weiter -></button>
+    </section>
+
+    <section>
+        <p>
+            Schaue jetzt auf deinem Handy nach und trage deine Bildschirmzeit aus der letzten Woche ein. <br>
+            <br>
+            <br>
+            Mein Wochendurchschnitt: <br>
+             <input type="number" name="durchschnitt" min="0" step="1" max="23"> Stunden <input type="number" name="durchschnitt_min" min="0" step="1" max="59">Minuten<br>
+            <br>
+            Meine tägliche Gesamtnutzungsdauer am Handy: <br>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Montag</td>
+                        <td><input type="number" name="montag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="montag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Dienstag</td>
+                        <td><input type="number" name="dienstag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="dienstag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Mittwoch</td>
+                        <td><input type="number" name="mittwoch" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="mittwoch_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Donnerstag</td>
+                        <td><input type="number" name="donnerstag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="donnerstag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Freitag</td>
+                        <td><input type="number" name="freitag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="freitag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Samstag</td>
+                        <td><input type="number" name="samstag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="samstag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                    <tr>
+                        <td>Sonntag</td>
+                        <td><input type="number" name="sonntag" min="0" step="1" max="23">Stunden</td>
+                        <td><input type="number" name="sonntag_min" min="0" step="1" max="59">Minuten</td>
+                    </tr>
+                </tbody>
+            </table> <br>
+            <br>
+            Neben dem Handy habe ich folgende digitale Endgeräte genutzt:<br>
+            Bsp: Fernseher, Laptop, PC, Playstation ...
+            <input type="text" name="geraete">
+        </p>
+        <button class="back"> <- zurück</button>
+        <button> weiter -></button>
+    </section>
+
+    <section>
+        <p>
+            Schaue jetzt auf deinem Handy nach und trage deine drei meist genutzten Apps am Handy in der Woche ein. <br>
+            <br>
+            Am längsten genutzte App: <br>
+            <input type="text" name="app_1"><br>
+            Für was hast du diese App verwendet? <br>
+            <input type="radio" name="grund_app_1" value="F"> Freunde / Familie<br>
+            <input type="radio" name="grund_app_1" value="U"> Unterhaltung<br>
+            <input type="radio" name="grund_app_1" value="S"> Schule / Lernen<br>
+            <input type="radio" name="grund_app_1" value="G"> Gaming<br>
+            <input type="radio" name="grund_app_1" value="A"> Andere<br>
+            <br>
+            Am zweit längsten genutzte App:<br>
+            <input type="text" name="app_2"><br>
+            Für was hast du diese App verwendet? <br>
+            <input type="radio" name="grund_app_2" value="F"> Freunde / Familie<br>
+            <input type="radio" name="grund_app_2" value="U"> Unterhaltung<br>
+            <input type="radio" name="grund_app_2" value="S"> Schule / Lernen<br>
+            <input type="radio" name="grund_app_2" value="G"> Gaming<br>
+            <input type="radio" name="grund_app_2" value="A"> Andere<br>
+            <br>
+            Am dritt längsten genutzte App:<br>
+            <input type="text" name="app_3"><br>
+            Für was hast du diese App verwendet? <br>
+            <input type="radio" name="grund_app_3" value="F"> Freunde / Familie<br>
+            <input type="radio" name="grund_app_3" value="U"> Unterhaltung<br>
+            <input type="radio" name="grund_app_3" value="S"> Schule / Lernen<br>
+            <input type="radio" name="grund_app_3" value="G"> Gaming<br>
+            <input type="radio" name="grund_app_3" value="A"> Andere<br>
+        </p>
+        <button class="back"> <- zurück</button>
+        <button> weiter -> </button>
+    </section>
+
+    <section>
+        <p>Vielen Dank fürs Teilnemen :)</p>
+        <button id="reset"> Neu beginnen</button>
+        <button class="back skip"> <- zurück</button>
+    </section>
+
+    <script>
+        let id = localStorage.getItem("id")
+        if(id == null) {
+            id = crypto.randomUUID()
+            localStorage.setItem("id", id)
+        }
+        document.querySelector("input[name=id]").value = id
+
+        console.log(location)
+        document.querySelector("input[name=gruppe]").value = location.hash.substring(1)
+
+        document.querySelector("section").style.display = "block"
+
+        document.querySelectorAll("button").forEach(buttonElem => {
+            buttonElem.addEventListener("click", event => {
+
+                let hasChanged = false
+                let dataOld = JSON.parse(localStorage.getItem("data") || "{}")
+                let data = {}
+                document.querySelectorAll("input").forEach(input => {
+                    if(input.value == null || input.value == "" || (input.type == "radio" && !input.checked)) return
+                    if(dataOld == null || dataOld[input.name] != input.value) hasChanged = true
+                    data[input.name] = input.value
+                })
+
+                console.log(data)
+                if(hasChanged) {
+                    console.log(data)
+                    fetch("/", {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    })
+                    .then(res => {
+                        if(!res.ok) throw Error("Not OK")
+                        localStorage.setItem("data", JSON.stringify(data))
+                    })
+                    .catch(console.error)
+                }
+                
+                let pElem = event.target.closest("section")
+                pElem.style.display = ""
+                if(event.target.classList.contains("back") && event.target.classList.contains("skip") && data.handy == "N") {
+                    document.querySelector("section:first-of-type").style.display = "block"
+                } else if(event.target.classList.contains("back")) {
+                    pElem.previousElementSibling.style.display = "block"
+                } else if(event.target.classList.contains("skip") && data.handy == "N") {
+                    document.querySelector("section:last-of-type").style.display = "block"
+                } else {
+                    pElem.nextElementSibling.style.display = "block"
+                }
+            })
+        })
+
+        
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener("change", event => {
+                if (input.value === "") {
+                    input.value = "0";
+                    return;
+                }
+
+                let value = input.valueAsNumber;
+
+                if (Number.isNaN(value)) {
+                    input.value = "0";
+                    return;
+                }
+
+                const min = input.min !== "" ? Number(input.min) : -Infinity;
+                const max = input.max !== "" ? Number(input.max) : Infinity;
+
+                value = Math.max(min, Math.min(max, value));
+
+                input.value = Math.round(value);
+            });
+        });
+
+        document.querySelector("#reset").addEventListener("click", event => {
+            localStorage.removeItem("id")
+            localStorage.removeItem("data")
+            location.reload()
+        })
+    </script>
+    
+</body>
+</html>

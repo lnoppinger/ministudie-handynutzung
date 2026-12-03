@@ -1,0 +1,31 @@
+version: "3"
+
+services:
+
+  studie-db:
+    image: postgres:18
+    restart: on-failure
+    volumes:
+      - ./db:/var/lib/postgresql
+    env_file:
+      - ../.env
+    
+  studie:
+    build: ../
+    restart: on-failure
+    # ports:
+    #   - "80:80"
+    # volumes:
+    #   - ..:/workspace:cached
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.studie.rule=Host(`studie.lnoppinger.de`)"
+      - "traefik.http.services.studie.loadbalancer.server.port=80"
+      - "traefik.http.routers.studie.entrypoints=https"
+    depends_on:
+      - studie-db
+
+networks:
+  default:
+    name: traefik
+    external: true
